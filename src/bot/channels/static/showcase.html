@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot Factory — AI 智能体定制开发</title>
+<meta name="description" content="把你的业务知识变成 7×24 小时的 AI 员工。AI 客服定制开发，微信/飞书/网页全端部署，3-5天交付。">
+<style>
+/* ═══════════════════════════════════════════════════════
+   Bot Factory — Product Showcase
+   Send to clients: http://xxx/showcase
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --ink: #0f172a;
+  --ink-light: #475569;
+  --ink-muted: #94a3b8;
+  --paper: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --accent: #6366f1;
+  --accent-glow: rgba(99,102,241,.15);
+  --amber: #f59e0b;
+  --emerald: #10b981;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top Nav ──────────────────────────────── */
+.topnav{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 14px;
+}
+.topnav .logo{font-weight: 800; color: var(--accent); font-size: 15px}
+.topnav .nav-links{display: flex; gap: 20px}
+.topnav .nav-links a{
+  color: var(--ink-light); text-decoration: none;
+  font-weight: 500; font-size: 13px; transition: color .2s;
+}
+.topnav .nav-links a:hover{color: var(--accent)}
+@media(max-width:600px){.topnav .nav-links{gap:12px;font-size:12px}}
+
+/* ═══════════════════════════════════════════════════════
+   Full-screen sections
+   ═══════════════════════════════════════════════════════ */
+.section{
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 80px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.section-inner{max-width: 900px; width: 100%; text-align: center}
+
+/* ── Background accents ────────────────────── */
+.bg-glow{
+  position: absolute; border-radius: 50%;
+  filter: blur(140px); opacity: .35; z-index: 0;
+  pointer-events: none;
+}
+
+/* ═══ Section 1 — HERO ═══ */
+.hero-section{background:linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%)}
+.hero-badge{
+  display: inline-block; padding: 8px 20px;
+  border-radius: 24px; background: var(--white);
+  font-size: 14px; font-weight: 600; color: var(--accent);
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  margin-bottom: 28px; z-index: 1; position: relative;
+}
+.hero-title{
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 900; letter-spacing: -1.5px;
+  line-height: 1.15; margin-bottom: 20px;
+  z-index: 1; position: relative;
+}
+.hero-title .gradient{
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 40%, #a78bfa 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle{
+  font-size: 18px; color: var(--ink-light);
+  max-width: 560px; margin: 0 auto 36px;
+  z-index: 1; position: relative; line-height: 1.7;
+}
+.hero-numbers{
+  display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+  z-index: 1; position: relative;
+}
+.hero-num{text-align:center}
+.hero-num .num{font-size:36px;font-weight:900;color:var(--accent);letter-spacing:-1px}
+.hero-num .label{font-size:13px;color:var(--ink-muted);margin-top:4px}
+.hero-cta-btn{
+  display: inline-block; margin-top: 36px;
+  padding: 14px 40px; border-radius: 14px;
+  background: var(--accent); color: #fff;
+  font-size: 16px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 8px 32px var(--accent-glow);
+  transition: all .2s; z-index: 1; position: relative;
+}
+.hero-cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px var(--accent-glow)}
+
+/* ═══ Section 2 — PROBLEM ═══ */
+.problem-grid{
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 20px; margin-top: 44px;
+  z-index: 1; position: relative;
+}
+@media(max-width:700px){.problem-grid{grid-template-columns:1fr}}
+.problem-card{
+  background: var(--white); border-radius: 20px;
+  padding: 28px 24px; text-align: left;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  transition: all .25s;
+}
+.problem-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.problem-card .emoji{font-size: 32px; margin-bottom: 14px; display: block}
+.problem-card h4{font-size: 16px; font-weight: 700; margin-bottom: 8px}
+.problem-card p{font-size: 13px; color: var(--ink-light); line-height: 1.7}
+
+/* ═══ Section 3 — LIVE DEMO ═══ */
+.demo-layout{
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 32px; align-items: start; margin-top: 32px;
+  z-index: 1; position: relative;
+}
+@media(max-width:800px){.demo-layout{grid-template-columns:1fr}}
+.info-panel{
+  text-align: left; background: var(--white);
+  border-radius: 20px; padding: 32px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 8px 32px rgba(0,0,0,.06);
+  border: 1px solid var(--border);
+}
+.info-panel .persona-header{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.info-panel .avatar{
+  width: 56px; height: 56px; border-radius: 16px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  font-size: 28px; display: flex; align-items: center; justify-content: center;
+}
+.info-panel h3{font-size: 20px; font-weight: 700}
+.info-panel .role{font-size: 13px; color: var(--ink-muted)}
+.capability-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.capability-tags span{
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  background: #f0fdf4; color: #166534;
+}
+.chat-embed{
+  background: var(--white); border-radius: 20px;
+  overflow: hidden; height: 550px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 16px 48px rgba(0,0,0,.1);
+  border: 1px solid var(--border);
+}
+.chat-embed iframe{width:100%;height:100%;border:none}
+
+/* ═══ Section 4 — CAPABILITIES ═══ */
+.cap-grid{
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 20px; margin-top: 36px;
+  z-index: 1; position: relative;
+}
+@media(max-width:700px){.cap-grid{grid-template-columns:1fr}}
+.cap-card{
+  background: var(--white); border-radius: 20px;
+  padding: 32px 28px; text-align: left;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: all .25s;
+}
+.cap-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.cap-card .cap-icon{font-size: 36px; min-width: 48px; text-align: center}
+.cap-card h4{font-size: 16px; font-weight: 700; margin-bottom: 6px}
+.cap-card p{font-size: 13px; color: var(--ink-light); line-height: 1.7}
+
+/* ═══ Section 5 — CHANNELS ═══ */
+.channel-grid{
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 36px;
+  z-index: 1; position: relative;
+}
+@media(max-width:700px){.channel-grid{grid-template-columns:1fr}}
+.channel-card{
+  background: var(--white); border-radius: 20px;
+  padding: 36px 24px; text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  transition: all .25s;
+}
+.channel-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.channel-card .ch-icon{font-size: 48px; margin-bottom: 16px; display: block}
+.channel-card h4{font-size: 18px; font-weight: 700; margin-bottom: 8px}
+.channel-card p{font-size: 13px; color: var(--ink-light); line-height: 1.7}
+
+/* ═══ Section 6 — TECH STACK ═══ */
+.tech-section{background: var(--ink); color: var(--white)}
+.tech-section .section-label{color: #818cf8}
+.tech-section .section-title{color: var(--white)}
+.tech-section .section-desc{color: #94a3b8}
+.tech-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px;z-index:1;position:relative}
+.tech-pill{
+  padding: 10px 22px; border-radius: 24px;
+  font-size: 14px; font-weight: 600;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #e2e8f0;
+}
+.tech-metrics{
+  display: flex; gap: 48px; justify-content: center; margin-top: 40px; flex-wrap: wrap;
+  z-index: 1; position: relative;
+}
+.tech-metric{text-align:center}
+.tech-metric .val{font-size:40px;font-weight:900;color:var(--accent)}
+.tech-metric .lbl{font-size:13px;color:#94a3b8;margin-top:4px}
+
+/* ═══ Section 7 — PRICING ═══ */
+.pricing-grid{
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 32px;
+  z-index: 1; position: relative;
+}
+@media(max-width:750px){.pricing-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}}
+.price-card{
+  background: var(--white); border-radius: 20px;
+  padding: 32px 24px; text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  position: relative; transition: all .25s;
+}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.featured{border: 2px solid var(--accent);box-shadow:0 8px 40px var(--accent-glow)}
+.price-card.featured::before{
+  content: '推荐'; position: absolute;
+  top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #fff;
+  padding: 4px 16px; border-radius: 12px;
+  font-size: 12px; font-weight: 700;
+}
+.price-card h4{font-size:18px;font-weight:700;margin-bottom:4px}
+.price-card .price{font-size:32px;font-weight:900;margin:16px 0 4px;color:var(--accent)}
+.price-card .price-period{font-size:13px;color:var(--ink-muted)}
+.price-card ul{list-style:none;text-align:left;margin:24px 0}
+.price-card ul li{padding:6px 0;font-size:13px;color:var(--ink-light)}
+.price-card ul li::before{content:'✓ ';color:var(--emerald);font-weight:700}
+
+/* ═══ Section 8 — CONTACT ═══ */
+.contact-section{background:linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); min-height: auto}
+.contact-card{
+  background: var(--white); border-radius: 20px;
+  padding: 40px 32px; text-align: center; max-width: 500px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.08);
+  border: 1px solid var(--border);
+  z-index: 1; position: relative; margin-top: 24px;
+}
+.contact-card h3{font-size: 22px; font-weight: 700; margin-bottom: 8px}
+.contact-card .contact-desc{font-size: 14px; color: var(--ink-light); margin-bottom: 24px; line-height: 1.7}
+.contact-methods{display: flex; flex-direction: column; gap: 12px; text-align: left}
+.contact-method{
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; background: var(--paper);
+  border-radius: 12px; font-size: 14px;
+}
+.contact-method .cm-icon{font-size: 20px}
+.contact-method .cm-label{font-weight: 600; min-width: 40px}
+.contact-method .cm-value{color: var(--ink-light)}
+
+/* ── Shared ───────────────────────────────── */
+.section-label{
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--accent); margin-bottom: 16px;
+  z-index: 1; position: relative;
+}
+.section-title{
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800; letter-spacing: -1px;
+  margin-bottom: 12px;
+  z-index: 1; position: relative;
+}
+.section-desc{
+  font-size: 15px; color: var(--ink-light);
+  max-width: 500px; margin: 0 auto;
+  z-index: 1; position: relative; line-height: 1.7;
+}
+
+/* ── Back to top ──────────────────────────── */
+.back-to-top{
+  position: fixed; bottom: 28px; right: 28px; z-index: 99;
+  width: 44px; height: 44px; border-radius: 14px;
+  background: var(--white); border: 1px solid var(--border);
+  font-size: 20px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  transition: all .2s;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: translateY(10px);
+  pointer-events: none;
+}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-to-top:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+
+/* ── Footer ───────────────────────────────── */
+.footer{
+  text-align: center; padding: 32px 20px;
+  color: var(--ink-muted); font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+@media(max-width:600px){
+  .section{padding:60px 16px}
+  .hero-numbers{gap:24px}
+  .hero-num .num{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ Top Nav ═══ -->
+<nav class="topnav">
+  <span class="logo">🤖 Bot Factory</span>
+  <div class="nav-links">
+    <a href="#demo">Demo</a>
+    <a href="#capabilities">能力</a>
+    <a href="#pricing">价格</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+   Section 1 — HERO
+   ═══════════════════════════════════════ -->
+<section class="section hero-section" id="hero">
+  <div class="bg-glow" style="width:500px;height:500px;background:var(--accent);top:-200px;right:-150px;opacity:.15"></div>
+  <div class="section-inner">
+    <div class="hero-badge">🤖 AI 人格引擎 · Bot Factory</div>
+    <h1 class="hero-title">把你的业务知识<br>变成<span class="gradient"> 7×24 小时的 AI 员工</span></h1>
+    <p class="hero-subtitle">
+      不是冷冰冰的客服机器人。是一个懂你的产品、懂你的客户、<br>懂你的品牌调性的 AI 人格。客户在哪里，她就在哪里。
+    </p>
+    <div class="hero-numbers">
+      <div class="hero-num"><div class="num">&lt;2s</div><div class="label">平均响应</div></div>
+      <div class="hero-num"><div class="num">3-5天</div><div class="label">交付周期</div></div>
+      <div class="hero-num"><div class="num">3端</div><div class="label">渠道覆盖</div></div>
+      <div class="hero-num"><div class="num">¥3K起</div><div class="label">定制费用</div></div>
+    </div>
+    <a href="#demo" class="hero-cta-btn">👇 现场体验 Demo</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 2 — THE PROBLEM
+   ═══════════════════════════════════════ -->
+<section class="section" id="problem">
+  <div class="bg-glow" style="width:600px;height:600px;background:var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.05"></div>
+  <div class="section-inner">
+    <div class="section-label">为什么需要 AI 客服</div>
+    <h2 class="section-title">招人贵、培训慢、留不住</h2>
+    <p class="section-desc">一个真人客服的真实成本，远比你以为的高</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="emoji">💰</span>
+        <h4>人力成本高</h4>
+        <p>一个客服月薪 ¥4,000-6,000，加上五险一金。一年 5-7 万，两个客服就是 10-15 万。</p>
+      </div>
+      <div class="problem-card">
+        <span class="emoji">📚</span>
+        <h4>培训周期长</h4>
+        <p>新客服要熟悉产品线、政策、促销规则。前 2 周帮不上忙，3 个月才能独当一面。</p>
+      </div>
+      <div class="problem-card">
+        <span class="emoji">😞</span>
+        <h4>离职率 30%+</h4>
+        <p>客服是流失率最高的岗位之一。刚培训好就走了，重新招、重新练，恶性循环。</p>
+      </div>
+      <div class="problem-card">
+        <span class="emoji">🌙</span>
+        <h4>夜间无人值守</h4>
+        <p>客户晚上 10 点下单前想确认尺码——没人回。第二天再问，可能已经买了别家的。</p>
+      </div>
+      <div class="problem-card">
+        <span class="emoji">📉</span>
+        <h4>服务质量不稳</h4>
+        <p>同一个问题，客服 A 回得好 B 回得差。客户体验靠运气，差评就是这么来的。</p>
+      </div>
+      <div class="problem-card">
+        <span class="emoji">📈</span>
+        <h4>旺季扛不住</h4>
+        <p>双 11、618 咨询量翻 5 倍。临时招人来不及，现有客服加班也回不过来，大量订单流失。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 3 — LIVE DEMO
+   ═══════════════════════════════════════ -->
+<section class="section" id="demo">
+  <div class="bg-glow" style="width:400px;height:400px;background:var(--amber);bottom:-150px;left:-100px;opacity:.1"></div>
+  <div class="section-inner" style="max-width:1100px">
+    <div class="section-label">现场体验</div>
+    <h2 class="section-title">她就是小C — 一个真实在运行的 AI 客服</h2>
+    <p class="section-desc">问她任何关于产品、退换货、促销、物流的问题。右边直接聊。</p>
+    <div class="demo-layout">
+      <div class="info-panel">
+        <div class="persona-header">
+          <div class="avatar">🌸</div>
+          <div>
+            <h3>小C</h3>
+            <div class="role">Moment Lab · AI 客服 · 入职半年</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--ink-light);line-height:1.8">
+          小C 不是"关键词匹配机器人"。她读了品牌全部产品资料、退换货政策、会员体系、促销规则。她能理解客户真正想要什么——推荐产品、算优惠、处理投诉，样样都行。
+        </p>
+        <div class="capability-tags">
+          <span>产品推荐</span><span>退换货处理</span><span>物流查询</span>
+          <span>促销凑单</span><span>会员权益</span><span>投诉升级</span>
+          <span>追加销售</span><span>情绪安抚</span>
+        </div>
+      </div>
+      <div class="chat-embed">
+        <iframe id="chatIframe" title="小C AI客服" allow="clipboard-write"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 4 — CAPABILITIES
+   ═══════════════════════════════════════ -->
+<section class="section" id="capabilities">
+  <div class="section-inner">
+    <div class="section-label">核心能力</div>
+    <h2 class="section-title">不是套模板，是蒸馏一个真正的 AI 人格</h2>
+    <p class="section-desc">每个 Bot 都是为你的业务定制训练的</p>
+    <div class="cap-grid">
+      <div class="cap-card">
+        <div class="cap-icon">🧬</div>
+        <div>
+          <h4>6 层人格蒸馏</h4>
+          <p>Layer 0 硬规则 → Layer 5 边界与雷区。从品牌调性到说话语气，每个细节可控。不是"像一个客服"，而是"就是你的客服"。</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">📚</div>
+        <div>
+          <h4>RAG 知识库</h4>
+          <p>上传产品文档、退换货政策、促销规则 → 自动构建向量索引。客户问"白茶蜡烛多少钱"→ 精准检索回答，不是幻觉瞎编。</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🧠</div>
+        <div>
+          <h4>上下文记忆</h4>
+          <p>滑动窗口 + 摘要记忆。客户 3 天前说"送闺蜜生日礼物"，今天再来——Bot 记得，主动推荐适合送礼的产品。</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🔧</div>
+        <div>
+          <h4>持续进化</h4>
+          <p>客户说"这个回答不对"→ Bot 自动记录 correction。越用越准，越聊越像你的业务专家。不是一次性交付，是持续成长的资产。</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🛡️</div>
+        <div>
+          <h4>内容安全 + 限流</h4>
+          <p>敏感词过滤、频率限制、恶意攻击防护。企业级可用性——不会出现 Bot 跟客户对骂的情况。</p>
+        </div>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🔀</div>
+        <div>
+          <h4>多 LLM 路由</h4>
+          <p>Claude / DeepSeek / Qwen / OpenAI 按需切换。成本敏感场景用 DeepSeek，高要求场景用 Claude。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 5 — CHANNELS
+   ═══════════════════════════════════════ -->
+<section class="section" id="channels">
+  <div class="bg-glow" style="width:400px;height:400px;background:var(--emerald);top:-150px;right:-100px;opacity:.1"></div>
+  <div class="section-inner">
+    <div class="section-label">全渠道部署</div>
+    <h2 class="section-title">建一次，跑三端</h2>
+    <p class="section-desc">同一个 AI 人格，同时部署到微信、飞书、网页</p>
+    <div class="channel-grid">
+      <div class="channel-card">
+        <span class="ch-icon">🌐</span>
+        <h4>网页 Widget</h4>
+        <p>一行 &lt;script&gt; 嵌入你的官网。客户浏览时直接对话，无需跳转。支持深色模式、移动端自适应、品牌色定制。</p>
+      </div>
+      <div class="channel-card">
+        <span class="ch-icon">💬</span>
+        <h4>微信公众号</h4>
+        <p>接入公众号后台，客户发微信消息 → Bot 自动回复。支持菜单、关键词回复、图文消息。客户在哪，服务就在哪。</p>
+      </div>
+      <div class="channel-card">
+        <span class="ch-icon">📱</span>
+        <h4>飞书 / Lark</h4>
+        <p>接入飞书企业应用，内部知识库问答 + 对外客服一体化。适合用飞书的团队，无缝集成到现有工作流。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 6 — TECH STACK
+   ═══════════════════════════════════════ -->
+<section class="section tech-section" id="tech">
+  <div class="section-inner">
+    <div class="section-label" style="color:#818cf8">技术底盘</div>
+    <h2 class="section-title" style="color:#fff">一个人 = 一个团队</h2>
+    <p class="section-desc" style="color:#94a3b8">现代化技术栈 + AI 辅助开发 = 3 天的活半天干完</p>
+    <div class="tech-pills">
+      <div class="tech-pill">FastAPI</div>
+      <div class="tech-pill">ChromaDB</div>
+      <div class="tech-pill">SQLAlchemy + Alembic</div>
+      <div class="tech-pill">SSE 流式输出</div>
+      <div class="tech-pill">Docker 一键部署</div>
+      <div class="tech-pill">多 LLM 路由</div>
+      <div class="tech-pill">RAG 检索增强</div>
+      <div class="tech-pill">Ruff 零报错</div>
+    </div>
+    <div class="tech-metrics">
+      <div class="tech-metric"><div class="val">128</div><div class="lbl">测试全部通过</div></div>
+      <div class="tech-metric"><div class="val">0</div><div class="lbl">Lint 报错</div></div>
+      <div class="tech-metric"><div class="val">5</div><div class="lbl">Demo Persona</div></div>
+      <div class="tech-metric"><div class="val">3-5</div><div class="lbl">天交付</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 7 — PRICING
+   ═══════════════════════════════════════ -->
+<section class="section" id="pricing">
+  <div class="bg-glow" style="width:500px;height:500px;background:var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.04"></div>
+  <div class="section-inner">
+    <div class="section-label">服务报价</div>
+    <h2 class="section-title">定制你的 AI 员工</h2>
+    <p class="section-desc">前 3 单成本价，积累案例口碑</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h4>基础版</h4>
+        <div class="price">¥3,000-5,000</div>
+        <div class="price-period">一次性开发</div>
+        <ul>
+          <li>一个定制 AI 客服 Persona</li>
+          <li>品牌知识库训练</li>
+          <li>网页 Widget 部署</li>
+          <li>7 天维护支持</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <h4>标准版</h4>
+        <div class="price">¥8,000-15,000</div>
+        <div class="price-period">一次性开发</div>
+        <ul>
+          <li>基础版全部功能</li>
+          <li>微信公众号 + 飞书双端部署</li>
+          <li>RAG 文档知识库</li>
+          <li>1 个月维护 + 3 次免费更新</li>
+          <li>对话数据分析面板</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h4>企业版</h4>
+        <div class="price">¥20,000-50,000</div>
+        <div class="price-period">一次性开发</div>
+        <ul>
+          <li>标准版全部功能</li>
+          <li>私有化部署</li>
+          <li>多 Bot（客服+销售+内部问答）</li>
+          <li>3 个月维护 + 定制开发</li>
+          <li>API 接口对接</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:32px;font-size:14px;color:var(--ink-light);z-index:1;position:relative">
+      💡 <strong>前 3 单 ¥1,000-3,000 成本价</strong> — 比起赚钱，现在更需要你的案例和口碑
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+   Section 8 — CONTACT
+   ═══════════════════════════════════════ -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner" style="display:flex;flex-direction:column;align-items:center">
+    <div class="section-label">下一步</div>
+    <h2 class="section-title">聊聊你的需求</h2>
+    <p class="section-desc">告诉我你的业务场景，我帮你看看怎么落地</p>
+    <div class="contact-card">
+      <h3>📞 联系方式</h3>
+      <p class="contact-desc">把你的需求告诉我，24 小时内出方案和报价</p>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <span class="cm-icon">💬</span>
+          <span class="cm-label">微信</span>
+          <span class="cm-value" id="wxDisplay">[配置你的微信号]</span>
+        </div>
+        <div class="contact-method">
+          <span class="cm-icon">📧</span>
+          <span class="cm-label">邮箱</span>
+          <span class="cm-value" id="emailDisplay">[配置你的邮箱]</span>
+        </div>
+        <div class="contact-method">
+          <span class="cm-icon">🟢</span>
+          <span class="cm-label">即刻</span>
+          <span class="cm-value">私信联系</span>
+        </div>
+        <div class="contact-method">
+          <span class="cm-icon">🔵</span>
+          <span class="cm-label">V2EX</span>
+          <span class="cm-value">站内私信</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Built with Bot Factory — AI 人格引擎 · 让每个品牌拥有自己的 AI</p>
+</footer>
+
+<!-- ═══ Back to Top ═══ -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<script>
+// ═══ Back to top visibility ═══
+(function(){
+  var btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });
+})();
+
+// ═══ Load chat widget ═══
+(function(){
+  var iframe = document.getElementById('chatIframe');
+  if (iframe) {
+    var origin = window.location.origin;
+    iframe.src = origin + '/api/v1/widget/chat' +
+      '?api_url=' + encodeURIComponent(origin + '/api/v1') +
+      '&api_key=bf_demo_ecommerce_c_2024' +
+      '&persona_id=demo_ecommerce_c' +
+      '&embedded=1';
+  }
+})();
+
+// ═══ Contact info — edit these ═══
+// Replace with your actual contact info before sharing
+(function(){
+  var wx = document.getElementById('wxDisplay');
+  var em = document.getElementById('emailDisplay');
+  // Defaults — edit here or pass via URL params
+  var params = new URLSearchParams(window.location.search);
+  if (wx) wx.textContent = params.get('wx') || wx.textContent;
+  if (em) em.textContent = params.get('email') || em.textContent;
+})();
+</script>
+
+</body>
+</html>

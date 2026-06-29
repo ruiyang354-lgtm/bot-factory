@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bot Factory — Chat Widget</title>
+<style>
+/* ═══════════════════════════════════════════════════════
+   Bot Factory Widget v3 — Premium Design
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --bf-primary: #6366f1;
+  --bf-primary-light: #eef2ff;
+  --bf-primary-dark: #4f46e5;
+  --bf-primary-glow: rgba(99,102,241,.15);
+  --bf-bg: #f1f5f9;
+  --bf-surface: #ffffff;
+  --bf-border: #e2e8f0;
+  --bf-text: #0f172a;
+  --bf-text-secondary: #64748b;
+  --bf-text-muted: #94a3b8;
+  --bf-radius: 20px;
+  --bf-radius-sm: 14px;
+  --bf-radius-xs: 10px;
+  --bf-shadow-xs: 0 1px 2px rgba(0,0,0,.04);
+  --bf-shadow: 0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
+  --bf-shadow-md: 0 4px 12px rgba(0,0,0,.06);
+  --bf-shadow-lg: 0 20px 60px rgba(0,0,0,.1);
+  --bf-transition: 0.25s cubic-bezier(.4,0,.2,1);
+  --user-bubble: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --user-text: #fff;
+  --assistant-bubble: #f1f5f9;
+  --assistant-text: #0f172a;
+  --sidebar-width: 280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bf-bg: #0b1121;
+    --bf-surface: #111827;
+    --bf-border: #1e293b;
+    --bf-text: #f1f5f9;
+    --bf-text-secondary: #94a3b8;
+    --bf-text-muted: #64748b;
+    --bf-shadow-xs: 0 1px 2px rgba(0,0,0,.2);
+    --bf-shadow: 0 1px 3px rgba(0,0,0,.3);
+    --bf-shadow-md: 0 4px 12px rgba(0,0,0,.4);
+    --bf-shadow-lg: 0 20px 60px rgba(0,0,0,.5);
+    --assistant-bubble: #1e293b;
+    --assistant-text: #e2e8f0;
+    --bf-primary-light: rgba(99,102,241,.12);
+    --bf-primary-glow: rgba(99,102,241,.2);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Reset & Base
+   ═══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 30%, #f0f4ff 60%, #ede9fe 100%);
+  height: 100vh; height: 100dvh;
+  display: flex; justify-content: center; align-items: center;
+  color: var(--bf-text);
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  body{background: linear-gradient(135deg, #0b1121 0%, #0f172a 40%, #0b1121 100%)}
+}
+
+/* ═══════════════════════════════════════════════════════
+   Layout — no visible borders, shadow-based separation
+   ═══════════════════════════════════════════════════════ */
+.app-container{
+  width: 100%; max-width: 960px;
+  height: 94vh; height: 94dvh;
+  display: flex;
+  background: var(--bf-surface);
+  border-radius: var(--bf-radius);
+  box-shadow: var(--bf-shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────────── */
+.sidebar{
+  width: var(--sidebar-width); min-width: var(--sidebar-width);
+  background: rgba(248,250,252,.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex; flex-direction: column;
+  transition: transform var(--bf-transition);
+  z-index: 10;
+}
+@media (prefers-color-scheme: dark) {
+  .sidebar{background: rgba(15,23,42,.65)}
+}
+.sidebar-header{
+  padding: 22px 20px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sidebar-header h2{
+  font-size: 15px; font-weight: 700;
+  background: linear-gradient(135deg, var(--bf-primary), #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.sidebar-header .new-chat-btn{
+  width: 34px; height: 34px;
+  border-radius: 12px; border: none;
+  background: var(--bf-primary);
+  color: #fff;
+  font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--bf-transition);
+  box-shadow: 0 2px 8px var(--bf-primary-glow);
+}
+.sidebar-header .new-chat-btn:hover{
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px var(--bf-primary-glow);
+}
+.conversation-list{flex:1;overflow-y:auto;padding:4px 10px}
+.conversation-list .conv-item{
+  padding: 12px 14px; border-radius: 12px;
+  cursor: pointer; transition: all var(--bf-transition);
+  margin-bottom: 3px;
+  position: relative;
+}
+.conversation-list .conv-item:hover{background:var(--bf-primary-light)}
+.conversation-list .conv-item.active{
+  background: var(--bf-primary-light);
+  box-shadow: inset 3px 0 0 var(--bf-primary);
+}
+.conversation-list .conv-item .conv-title{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conversation-list .conv-item .conv-meta{font-size:11px;color:var(--bf-text-muted);margin-top:3px}
+.sidebar-footer{
+  padding: 14px 16px;
+  font-size: 11px; color: var(--bf-text-muted);
+  text-align: center; letter-spacing: .5px;
+}
+
+/* ── Main Chat Area ───────────────────────── */
+.main-area{
+  flex: 1; display: flex; flex-direction: column;
+  min-width: 0;
+  background: var(--bf-surface);
+}
+
+/* ── Header ────────────────────────────────── */
+.chat-header{
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 5;
+  box-shadow: 0 1px 0 var(--bf-border), 0 2px 8px rgba(0,0,0,.02);
+}
+@media (prefers-color-scheme: dark) {
+  .chat-header{background: rgba(17,24,39,.8)}
+}
+.menu-btn{
+  display: none;
+  width: 36px; height: 36px;
+  border: none; background: none;
+  font-size: 20px; cursor: pointer;
+  color: var(--bf-text-secondary);
+  border-radius: 10px;
+  transition: all var(--bf-transition);
+}
+.menu-btn:hover{background:var(--bf-bg)}
+.avatar{
+  width: 42px; height: 42px; min-width: 42px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  box-shadow: var(--bf-shadow-xs);
+}
+.header-info{flex:1;min-width:0}
+.header-info h3{font-size:15px;font-weight:650;letter-spacing:-.2px}
+.header-info .subtitle{font-size:12px;color:var(--bf-text-secondary);margin-top:1px;font-weight:450}
+.header-actions{display:flex;gap:6px}
+.header-actions button{
+  width: 36px; height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 12px; cursor: pointer;
+  font-size: 16px; color: var(--bf-text-secondary);
+  transition: all var(--bf-transition);
+}
+.header-actions button:hover{
+  background: var(--bf-bg);
+  color: var(--bf-text);
+}
+
+/* ── Messages ──────────────────────────────── */
+.messages{
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 20px 20px 8px;
+  display: flex; flex-direction: column; gap: 10px;
+  scroll-behavior: smooth;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(99,102,241,.025) 0%, transparent 60%);
+}
+/* Custom scrollbar */
+.messages::-webkit-scrollbar{width:5px}
+.messages::-webkit-scrollbar-track{background:transparent}
+.messages::-webkit-scrollbar-thumb{background:var(--bf-border);border-radius:10px}
+.messages::-webkit-scrollbar-thumb:hover{background:var(--bf-text-muted)}
+
+/* Welcome screen */
+.welcome-screen{
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 20px;
+}
+.welcome-screen .welcome-avatar{
+  width: 80px; height: 80px; border-radius: 24px;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  font-size: 42px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 32px var(--bf-primary-glow);
+}
+.welcome-screen h2{font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+.welcome-screen p{font-size:14px;color:var(--bf-text-secondary);max-width:340px;line-height:1.7}
+/* Quick replies */
+.quick-replies{
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; margin-top: 24px;
+}
+.quick-reply{
+  padding: 10px 20px;
+  border: none;
+  border-radius: 24px;
+  background: var(--bf-bg);
+  font-size: 13px; cursor: pointer;
+  transition: all var(--bf-transition);
+  white-space: nowrap;
+  color: var(--bf-text-secondary);
+  font-weight: 500;
+  box-shadow: var(--bf-shadow-xs);
+}
+.quick-reply:hover{
+  background: var(--bf-primary);
+  color: #fff;
+  box-shadow: 0 4px 16px var(--bf-primary-glow);
+  transform: translateY(-1px);
+}
+
+/* Message bubbles */
+.msg-row{
+  display: flex; gap: 8px;
+  animation: msgIn .35s cubic-bezier(.22,.61,.36,1);
+  position: relative;
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.msg-row.user{justify-content:flex-end}
+.msg-row.assistant{justify-content:flex-start}
+.msg-row.system{justify-content:center}
+.bubble{
+  max-width: 76%; padding: 10px 16px;
+  border-radius: 18px;
+  font-size: 14px; line-height: 1.65;
+  word-wrap: break-word; white-space: pre-wrap;
+  position: relative;
+}
+.msg-row.user .bubble{
+  background: var(--user-bubble);
+  color: var(--user-text);
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 2px 12px var(--bf-primary-glow);
+}
+.msg-row.assistant .bubble{
+  background: var(--assistant-bubble);
+  color: var(--assistant-text);
+  border-bottom-left-radius: 6px;
+  box-shadow: var(--bf-shadow-xs);
+}
+.msg-row.system .bubble{
+  background: transparent; color: var(--bf-text-muted);
+  font-size: 12px; text-align: center; max-width: 100%;
+  padding: 4px 12px;
+}
+.msg-time{
+  font-size: 10px; color: var(--bf-text-muted);
+  margin-top: 4px; opacity: 0;
+  transition: opacity var(--bf-transition);
+  padding: 0 4px;
+}
+.msg-row:hover .msg-time{opacity:1}
+.msg-row.user .msg-time{text-align:right}
+.msg-actions{
+  position: absolute; top: -30px; right: 4px;
+  display: none; gap: 4px;
+}
+.msg-row:hover .msg-actions{display:flex}
+.msg-actions button{
+  padding: 3px 10px; font-size: 11px;
+  border: none;
+  background: var(--bf-surface);
+  border-radius: 8px; cursor: pointer;
+  color: var(--bf-text-secondary);
+  box-shadow: var(--bf-shadow);
+  font-weight: 500;
+  transition: all var(--bf-transition);
+}
+.msg-actions button:hover{
+  background: var(--bf-primary-light);
+  color: var(--bf-primary);
+}
+
+/* Cursor blink during streaming */
+.streaming-cursor::after{
+  content: '';
+  display: inline-block; width: 2px; height: 1em;
+  background: var(--bf-primary);
+  margin-left: 1px; vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  border-radius: 1px;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* Typing dots */
+.typing-dots{display:flex;gap:5px;padding:6px 2px}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:var(--bf-text-muted);animation:dotBounce 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dotBounce{0%,80%,100%{transform:scale(.8);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* ── Input Area ────────────────────────────── */
+.chat-input-area{
+  padding: 10px 20px 16px;
+  background: var(--bf-surface);
+}
+.input-row{display:flex;gap:10px;align-items:flex-end}
+.input-row textarea{
+  flex: 1; padding: 12px 18px;
+  border: none;
+  border-radius: 24px; font-size: 14px;
+  outline: none; resize: none;
+  max-height: 120px; min-height: 44px;
+  font-family: inherit;
+  background: var(--bf-bg);
+  color: var(--bf-text);
+  transition: all var(--bf-transition);
+  line-height: 1.4;
+  box-shadow: var(--bf-shadow-xs), 0 0 0 2px transparent;
+}
+.input-row textarea:focus{
+  box-shadow: var(--bf-shadow-xs), 0 0 0 3px var(--bf-primary-glow);
+  background: var(--bf-surface);
+}
+.input-row .send-btn{
+  width: 44px; height: 44px; min-width: 44px;
+  border-radius: 50%; border: none;
+  background: var(--bf-primary); color: #fff;
+  font-size: 18px; cursor: pointer;
+  transition: all var(--bf-transition);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 12px var(--bf-primary-glow);
+}
+.input-row .send-btn:hover{
+  background: var(--bf-primary-dark);
+  transform: scale(1.06);
+  box-shadow: 0 4px 20px var(--bf-primary-glow);
+}
+.input-row .send-btn:disabled{
+  opacity:.35;cursor:not-allowed;transform:none;
+  box-shadow: none;
+}
+.input-hint{font-size:11px;color:var(--bf-text-muted);text-align:center;margin-top:8px}
+
+/* ── Settings Modal ───────────────────────── */
+.modal-overlay{
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; animation: fadeIn .2s;
+}
+@keyframes fadeIn{from{opacity:0}}
+.modal{
+  background: var(--bf-surface);
+  border-radius: var(--bf-radius);
+  padding: 32px; width: 90%; max-width: 420px;
+  box-shadow: var(--bf-shadow-lg);
+  animation: slideUp .3s cubic-bezier(.22,.61,.36,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:24px;letter-spacing:-.2px}
+.modal label{display:block;font-size:12px;color:var(--bf-text-secondary);margin-bottom:6px;margin-top:16px;font-weight:500}
+.modal label:first-of-type{margin-top:0}
+.modal input{
+  width: 100%; padding: 11px 16px;
+  border: none;
+  border-radius: 12px; font-size: 13px;
+  outline: none; background: var(--bf-bg);
+  color: var(--bf-text);
+  box-shadow: var(--bf-shadow-xs);
+  transition: all var(--bf-transition);
+}
+.modal input:focus{
+  box-shadow: 0 0 0 3px var(--bf-primary-glow);
+  background: var(--bf-surface);
+}
+.modal-actions{display:flex;gap:10px;margin-top:28px;justify-content:flex-end}
+.modal-actions button{
+  padding: 10px 24px; border-radius: 12px;
+  font-size: 14px; cursor: pointer; font-weight: 600;
+  transition: all var(--bf-transition);
+}
+.modal-actions .btn-cancel{
+  background: var(--bf-bg); border: none;
+  color: var(--bf-text-secondary);
+}
+.modal-actions .btn-cancel:hover{background: var(--bf-border)}
+.modal-actions .btn-save{
+  background: var(--bf-primary); border: none;
+  color: #fff;
+  box-shadow: 0 2px 12px var(--bf-primary-glow);
+}
+.modal-actions .btn-save:hover{
+  background: var(--bf-primary-dark);
+  box-shadow: 0 4px 20px var(--bf-primary-glow);
+}
+
+/* ── Mobile ────────────────────────────────── */
+@media (max-width: 768px) {
+  .app-container{
+    border-radius:0; max-width:100%;
+    height: 100vh; height: 100dvh;
+  }
+  .sidebar{
+    position: fixed; inset: 0; z-index: 50;
+    transform: translateX(-100%);
+    border-radius: 0 20px 20px 0;
+    box-shadow: 20px 0 60px rgba(0,0,0,.15);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{
+    display: none; position: fixed; inset: 0;
+    background: rgba(15,23,42,.4);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 49;
+  }
+  .sidebar-overlay.open{display:block}
+  .menu-btn{display:flex}
+  .messages{padding:14px 14px 6px}
+  .bubble{max-width:86%}
+  .chat-input-area{padding:8px 12px 14px}
+}
+/* Embedded mode — compact for iframe */
+body.embedded .sidebar,body.embedded .sidebar-overlay{display:none!important}
+body.embedded .chat-area{margin-left:0}
+body.embedded #settingsBtn{display:none}
+body.embedded .topbar-title{font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ═══ Sidebar ═══ -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>💬 对话</h2>
+      <button class="new-chat-btn" onclick="newChat()" title="新建对话">+</button>
+    </div>
+    <div class="conversation-list" id="convList">
+      <div style="padding:20px;text-align:center;color:var(--bf-text-muted);font-size:13px">暂无对话记录</div>
+    </div>
+    <div class="sidebar-footer">Bot Factory · AI 人格引擎</div>
+  </aside>
+
+  <!-- ═══ Main Chat ═══ -->
+  <div class="main-area" id="mainArea">
+    <!-- Header -->
+    <div class="chat-header">
+      <button class="menu-btn" onclick="toggleSidebar()" title="对话列表">☰</button>
+      <div class="avatar" id="headerAvatar">🤖</div>
+      <div class="header-info">
+        <h3 id="headerName">Bot Factory</h3>
+        <div class="subtitle" id="headerSubtitle">未连接</div>
+      </div>
+      <div class="header-actions">
+        <button id="settingsBtn" onclick="openSettings()" title="设置">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <!-- Welcome -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-avatar">🤖</div>
+        <h2>Bot Factory</h2>
+        <p>AI 人格引擎 — 连接一个 Persona 开始聊天</p>
+        <div class="quick-replies" id="welcomeQuickReplies"></div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea id="messageInput" rows="1" placeholder="输入消息..." disabled
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
+        <button class="send-btn" id="sendBtn" disabled onclick="sendMessage()" title="发送">➤</button>
+      </div>
+      <div class="input-hint">Enter 发送 · Shift+Enter 换行</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Settings Modal ═══ -->
+<div class="modal-overlay" id="settingsModal" style="display:none" onclick="if(event.target===this)closeSettings()">
+  <div class="modal">
+    <h3>⚙️ 连接设置</h3>
+    <label>API 地址</label>
+    <input id="cfgApiUrl" value="" placeholder="http://localhost:8000/api/v1">
+    <label>API Key</label>
+    <input id="cfgApiKey" type="password" placeholder="bf_xxx">
+    <label>Persona ID</label>
+    <input id="cfgPersonaId" placeholder="p_xxx">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeSettings()">取消</button>
+      <button class="btn-save" onclick="saveSettings()">连接</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ JavaScript ═══ -->
+<script>
+/* ── State ─────────────────────────────────── */
+const $ = (id) => document.getElementById(id);
+let state = {
+  apiUrl: '',
+  apiKey: '',
+  personaId: '',
+  personaName: '',
+  personaMeta: null,
+  conversationId: null,
+  messages: [],
+  conversations: [],
+  isStreaming: false,
+  widgetConfig: { theme_color: '', avatar_emoji: '🤖', welcome_message: '', quick_replies: [], subtitle: '' }
+};
+
+/* ── Init ──────────────────────────────────── */
+function init() {
+  // Read URL params
+  const params = new URLSearchParams(window.location.search);
+  const urlApi = params.get('api_url');
+  const urlKey = params.get('api_key');
+  const urlPersona = params.get('persona_id');
+
+  if (urlApi) state.apiUrl = urlApi;
+  if (urlKey) state.apiKey = urlKey;
+  if (urlPersona) state.personaId = urlPersona;
+
+  // Embedded mode: hide sidebar & settings for iframe use
+  if (params.get('embedded') === '1') {
+    document.body.classList.add('embedded');
+  }
+
+  // Populate settings fields
+  $('cfgApiUrl').value = state.apiUrl || 'http://localhost:8000/api/v1';
+  $('cfgApiKey').value = state.apiKey;
+  $('cfgPersonaId').value = state.personaId;
+
+  // Load from localStorage
+  try {
+    const saved = JSON.parse(localStorage.getItem('bf_widget_config'));
+    if (saved) {
+      if (!state.apiUrl && saved.apiUrl) state.apiUrl = saved.apiUrl;
+      if (!state.apiKey && saved.apiKey) state.apiKey = saved.apiKey;
+      if (!state.personaId && saved.personaId) state.personaId = saved.personaId;
+      if (!state.apiUrl) state.apiUrl = saved.apiUrl;
+      $('cfgApiUrl').value = state.apiUrl || 'http://localhost:8000/api/v1';
+      $('cfgApiKey').value = state.apiKey;
+      $('cfgPersonaId').value = state.personaId;
+    }
+  } catch(e) {}
+
+  // Auto-connect if all config present
+  if (state.apiUrl && state.apiKey && state.personaId) {
+    connect();
+  }
+}
+
+/* ── Connect ───────────────────────────────── */
+async function connect() {
+  const apiUrl = $('cfgApiUrl').value.trim();
+  const apiKey = $('cfgApiKey').value.trim();
+  const personaId = $('cfgPersonaId').value.trim();
+
+  if (!apiUrl || !apiKey || !personaId) {
+    showSystemMsg('请填写 API 地址、Key 和 Persona ID');
+    openSettings();
+    return;
+  }
+
+  state.apiUrl = apiUrl.replace(/\/+$/, '');
+  state.apiKey = apiKey;
+  state.personaId = personaId;
+
+  // Persist
+  localStorage.setItem('bf_widget_config', JSON.stringify({
+    apiUrl: state.apiUrl, apiKey: state.apiKey, personaId: state.personaId
+  }));
+
+  // Update display
+  $('headerName').textContent = '连接中...';
+  $('headerSubtitle').textContent = '加载中';
+  $('headerSubtitle').style.color = '';
+
+  try {
+    const resp = await fetch(`${state.apiUrl}/personas/${state.personaId}`, {
+      headers: { 'X-API-Key': state.apiKey }
+    });
+    const data = await resp.json();
+
+    if (!data.persona_id) {
+      showSystemMsg('❌ 找不到该 Persona，请检查 ID');
+      $('headerName').textContent = 'Bot Factory';
+      $('headerSubtitle').textContent = '连接失败';
+      return;
+    }
+
+    // Apply persona branding
+    state.personaName = data.name;
+    state.personaMeta = data.meta_json || {};
+    const wc = state.personaMeta.widget || {};
+    state.widgetConfig = {
+      theme_color: wc.theme_color || '#6366f1',
+      avatar_emoji: wc.avatar_emoji || state.personaMeta.avatar_emoji || guessEmoji(data.name),
+      welcome_message: wc.welcome_message || `你好！我是${data.name}，有什么可以帮你的？`,
+      quick_replies: wc.quick_replies || ['你好呀', '今天过得怎么样', '帮我个忙'],
+      subtitle: wc.subtitle || 'AI 人格 · 已就绪'
+    };
+
+    // Apply theme
+    if (state.widgetConfig.theme_color) {
+      document.documentElement.style.setProperty('--bf-primary', state.widgetConfig.theme_color);
+      document.documentElement.style.setProperty('--user-bubble', state.widgetConfig.theme_color);
+    }
+
+    // Update header
+    $('headerAvatar').textContent = state.widgetConfig.avatar_emoji;
+    $('headerName').textContent = data.name;
+    $('headerSubtitle').textContent = state.widgetConfig.subtitle;
+    $('headerSubtitle').style.color = '#22c55e';
+
+    // Enable input
+    $('messageInput').disabled = false;
+    $('sendBtn').disabled = false;
+
+    // Update welcome screen
+    updateWelcome();
+
+    // Hide modal
+    closeSettings();
+
+    // Load conversation list
+    loadConversations();
+
+    showSystemMsg(`✅ 已连接到 ${data.name}`);
+
+  } catch(e) {
+    showSystemMsg('❌ 连接失败: ' + e.message);
+    $('headerName').textContent = 'Bot Factory';
+    $('headerSubtitle').textContent = '连接失败';
+  }
+}
+
+function guessEmoji(name) {
+  const map = { '客服': '🎧', '助手': '🤖', '助理': '🎧', '老师': '📚', '教练': '💪', '医生': '🩺', '律师': '⚖️' };
+  for (const [k, v] of Object.entries(map)) {
+    if (name.includes(k)) return v;
+  }
+  return '🤖';
+}
+
+function updateWelcome() {
+  const ws = $('welcomeScreen');
+  if (!ws) return;
+  ws.querySelector('.welcome-avatar').textContent = state.widgetConfig.avatar_emoji;
+  ws.querySelector('h2').textContent = state.personaName;
+  ws.querySelector('p').textContent = state.widgetConfig.welcome_message;
+
+  const qr = $('welcomeQuickReplies');
+  qr.innerHTML = state.widgetConfig.quick_replies.map(q =>
+    `<button class="quick-reply" onclick="quickSend('${q.replace(/'/g, "\\'")}')">${q}</button>`
+  ).join('');
+}
+
+function quickSend(msg) {
+  $('messageInput').value = msg;
+  sendMessage();
+}
+
+/* ── Send Message ──────────────────────────── */
+async function sendMessage() {
+  if (state.isStreaming) return;
+  const input = $('messageInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  // Hide welcome
+  const ws = $('welcomeScreen');
+  if (ws) ws.style.display = 'none';
+
+  input.value = '';
+  input.disabled = true;
+  $('sendBtn').disabled = true;
+  state.isStreaming = true;
+
+  // Add user message
+  addBubble('user', msg);
+  state.messages.push({ role: 'user', content: msg });
+
+  // Typing indicator
+  const typingId = addTyping();
+
+  // Strategy: first message → non-streaming (get conversation_id)
+  //            subsequent → streaming
+  const useStream = !!state.conversationId;
+
+  try {
+    const resp = await fetch(`${state.apiUrl}/chat/${state.personaId}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': state.apiKey,
+      },
+      body: JSON.stringify({
+        persona_id: state.personaId,
+        message: msg,
+        conversation_id: state.conversationId,
+        stream: useStream,
+      }),
+    });
+
+    removeTyping(typingId);
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({ detail: resp.statusText }));
+      showSystemMsg('❌ ' + (err.detail || '请求失败'));
+      state.isStreaming = false;
+      input.disabled = false;
+      $('sendBtn').disabled = false;
+      return;
+    }
+
+    if (useStream) {
+      // ── Streaming (subsequent messages) ────────
+      const bubbleId = addStreamingBubble();
+      let fullText = '';
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const jsonStr = line.slice(6).trim();
+          if (jsonStr === '[DONE]') continue;
+
+          try {
+            const data = JSON.parse(jsonStr);
+            if (data.type === 'token') {
+              fullText += data.content || '';
+              updateStreamingBubble(bubbleId, fullText);
+            } else if (data.type === 'meta' && data.conversation_id) {
+              state.conversationId = data.conversation_id;
+            } else if (data.type === 'error') {
+              fullText = '（出错了：' + (data.message || '未知错误') + '）';
+              updateStreamingBubble(bubbleId, fullText);
+            }
+          } catch(e) {}
+        }
+      }
+
+      finalizeStreamingBubble(bubbleId, fullText);
+      if (fullText) {
+        state.messages.push({ role: 'assistant', content: fullText });
+      }
+
+    } else {
+      // ── Non-streaming (first message) ────────
+      const data = await resp.json();
+      if (data.reply) {
+        addBubble('assistant', data.reply);
+        state.messages.push({ role: 'assistant', content: data.reply });
+        state.conversationId = data.conversation_id;
+      } else {
+        showSystemMsg('❌ 回复为空');
+      }
+    }
+
+    // Refresh conversation list
+    if (state.conversationId) {
+      setTimeout(loadConversations, 500);
+    }
+
+  } catch(e) {
+    removeTyping(typingId);
+    showSystemMsg('❌ 发送失败: ' + e.message);
+  }
+
+  state.isStreaming = false;
+  input.disabled = false;
+  $('sendBtn').disabled = false;
+  input.focus();
+}
+
+/* ── Bubble Helpers ────────────────────────── */
+function addBubble(role, text) {
+  const msgs = $('messages');
+  const row = document.createElement('div');
+  row.className = `msg-row ${role}`;
+  row.innerHTML = `
+    <div>
+      <div class="bubble">${escapeHtml(text)}</div>
+      <div class="msg-time">${formatTime()}</div>
+    </div>
+    <div class="msg-actions"><button onclick="copyMsg(this)">复制</button></div>
+  `;
+  msgs.appendChild(row);
+  scrollBottom();
+  return row;
+}
+
+function addStreamingBubble() {
+  const msgs = $('messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row assistant';
+  row.id = 'stream-' + Date.now();
+  row.innerHTML = '<div><div class="bubble streaming-cursor"></div></div>';
+  msgs.appendChild(row);
+  scrollBottom();
+  return row.id;
+}
+
+function updateStreamingBubble(id, text) {
+  const row = $(id);
+  if (!row) return;
+  const bubble = row.querySelector('.bubble');
+  if (bubble) {
+    bubble.textContent = text;
+    bubble.classList.add('streaming-cursor');
+  }
+  scrollBottom();
+}
+
+function finalizeStreamingBubble(id, text) {
+  const row = $(id);
+  if (!row) return;
+  const bubble = row.querySelector('.bubble');
+  if (bubble) {
+    bubble.textContent = text;
+    bubble.classList.remove('streaming-cursor');
+  }
+  // Add time and actions
+  const wrapper = row.querySelector(':scope > div');
+  if (wrapper) {
+    const timeEl = document.createElement('div');
+    timeEl.className = 'msg-time';
+    timeEl.textContent = formatTime();
+    wrapper.appendChild(timeEl);
+    const actions = document.createElement('div');
+    actions.className = 'msg-actions';
+    actions.innerHTML = '<button onclick="copyMsg(this)">复制</button><button onclick="retryLast()">重试</button>';
+    wrapper.appendChild(actions);
+  }
+  row.id = '';
+  if (!text) row.remove();
+}
+
+function addTyping() {
+  const msgs = $('messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row assistant';
+  row.id = 'typing-' + Date.now();
+  row.innerHTML = '<div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(row);
+  scrollBottom();
+  return row.id;
+}
+
+function removeTyping(id) {
+  const el = $(id);
+  if (el) el.remove();
+}
+
+function showSystemMsg(text) {
+  const msgs = $('messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row system';
+  row.innerHTML = `<div class="bubble">${text}</div>`;
+  msgs.appendChild(row);
+  scrollBottom();
+}
+
+function copyMsg(btn) {
+  const bubble = btn.closest('.msg-row').querySelector('.bubble');
+  const text = bubble.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '已复制!';
+    setTimeout(() => btn.textContent = '复制', 1500);
+  }).catch(() => {});
+}
+
+function retryLast() {
+  const userMsgs = state.messages.filter(m => m.role === 'user');
+  if (userMsgs.length > 0) {
+    const last = userMsgs[userMsgs.length - 1];
+    $('messageInput').value = last.content;
+    sendMessage();
+  }
+}
+
+/* ── Conversations ─────────────────────────── */
+async function loadConversations() {
+  try {
+    const resp = await fetch(`${state.apiUrl}/chat/${state.personaId}/history?limit=50`, {
+      headers: { 'X-API-Key': state.apiKey }
+    });
+    const data = await resp.json();
+    state.conversations = Array.isArray(data) ? data : [];
+    renderConvList();
+  } catch(e) {}
+}
+
+function renderConvList() {
+  const el = $('convList');
+  if (state.conversations.length === 0) {
+    el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--bf-text-muted);font-size:13px">暂无对话记录</div>';
+    return;
+  }
+  el.innerHTML = state.conversations.map(c => `
+    <div class="conv-item${c.conversation_id === state.conversationId ? ' active' : ''}"
+         onclick="switchConv('${c.conversation_id}')">
+      <div class="conv-title">${escapeHtml(c.title || '未命名对话')}</div>
+      <div class="conv-meta">${c.message_count || 0} 条消息 · ${fmtDate(c.updated_at || c.created_at)}</div>
+    </div>
+  `).join('');
+}
+
+function switchConv(convId) {
+  state.conversationId = convId;
+  state.messages = [];
+  $('messages').innerHTML = '';
+  // Re-add welcome screen (will be hidden when new message sent)
+  const ws = document.createElement('div');
+  ws.className = 'welcome-screen';
+  ws.id = 'welcomeScreen';
+  ws.innerHTML = `
+    <div class="welcome-avatar">${state.widgetConfig.avatar_emoji}</div>
+    <h2>${state.personaName}</h2>
+    <p>继续之前的对话...</p>
+  `;
+  $('messages').appendChild(ws);
+  renderConvList();
+  // Fetch history
+  fetchHistory(convId);
+}
+
+async function fetchHistory(convId) {
+  try {
+    const resp = await fetch(`${state.apiUrl}/chat/${state.personaId}/history/${convId}`, {
+      headers: { 'X-API-Key': state.apiKey }
+    });
+    const data = await resp.json();
+    if (data.messages) {
+      const ws = $('welcomeScreen');
+      if (ws) ws.style.display = 'none';
+      data.messages.forEach(m => {
+        if (m.role !== 'system') {
+          addBubble(m.role, m.content);
+          state.messages.push({ role: m.role, content: m.content });
+        }
+      });
+    }
+  } catch(e) {}
+}
+
+function newChat() {
+  state.conversationId = null;
+  state.messages = [];
+  $('messages').innerHTML = '';
+  // Re-add welcome
+  const div = document.createElement('div');
+  div.className = 'welcome-screen';
+  div.id = 'welcomeScreen';
+  div.innerHTML = `
+    <div class="welcome-avatar">${state.widgetConfig.avatar_emoji}</div>
+    <h2>${state.personaName}</h2>
+    <p>${state.widgetConfig.welcome_message}</p>
+    <div class="quick-replies" id="welcomeQuickReplies"></div>
+  `;
+  $('messages').appendChild(div);
+  updateWelcome();
+  renderConvList();
+}
+
+/* ── Sidebar Toggle ────────────────────────── */
+function toggleSidebar() {
+  $('sidebar').classList.toggle('open');
+  $('sidebarOverlay').classList.toggle('open');
+}
+
+/* ── Settings Modal ────────────────────────── */
+function openSettings() {
+  $('settingsModal').style.display = 'flex';
+  $('cfgApiUrl').value = state.apiUrl || 'http://localhost:8000/api/v1';
+  $('cfgApiKey').value = state.apiKey;
+  $('cfgPersonaId').value = state.personaId;
+}
+function closeSettings() {
+  $('settingsModal').style.display = 'none';
+}
+function saveSettings() {
+  closeSettings();
+  connect();
+}
+
+/* ── Utils ─────────────────────────────────── */
+function scrollBottom() {
+  const msgs = $('messages');
+  requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
+}
+function formatTime() {
+  const d = new Date();
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(s);
+  const now = new Date();
+  const diff = now - d;
+  if (diff < 86400000) return '今天';
+  if (diff < 172800000) return '昨天';
+  return (d.getMonth()+1) + '/' + d.getDate();
+}
+function escapeHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+// Auto-resize textarea
+document.addEventListener('DOMContentLoaded', () => {
+  init();
+  const ta = $('messageInput');
+  ta.addEventListener('input', () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+  });
+});
+</script>
+
+</body>
+</html>

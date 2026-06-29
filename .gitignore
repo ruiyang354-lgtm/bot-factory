@@ -1,0 +1,61 @@
+# ── Secrets ──────────────────────────────────────────
+.env
+*.pem
+*.key
+*-key.json
+credentials.*
+secrets.*
+
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.whl
+
+# ── Virtual Environments ─────────────────────────────
+.venv/
+venv/
+env/
+.venv-*
+
+# ── Data & Runtime ──────────────────────────────────
+data/
+*.db
+*.sqlite3
+chroma_data/
+
+# ── Exes (generated persona output) ─────────────────
+exes/
+
+# ── Logs ────────────────────────────────────────────
+*.log
+logs/
+
+# ── IDE & Editors ───────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Testing ─────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ── Docker ──────────────────────────────────────────
+.docker/
+
+# ── Misc ────────────────────────────────────────────
+*.tmp
+*.bak
